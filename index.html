@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zuiver Koffie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+    <!-- AUTH SCREENS (Login/Signup same as before) -->
+    <div id="login-screen" class="screen auth-container">
+        <div class="logo-area">☕</div>
+        <div class="auth-form">
+            <h2>Welcome Back</h2>
+            <form id="loginForm">
+                <input type="email" id="login-email" placeholder="Email Address" required>
+                <input type="password" id="login-pass" placeholder="Password" required>
+                <button type="submit" class="auth-btn">Sign In</button>
+            </form>
+            <p class="toggle-link">Don't have an account? <span id="toSignUp">Sign Up</span></p>
+        </div>
+    </div>
+
+    <div id="signup-screen" class="screen auth-container hidden">
+        <div class="logo-area">☕</div>
+        <div class="auth-form">
+            <h2>Create Account</h2>
+            <form id="signupForm">
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+                <input type="email" id="reg-email" placeholder="Email Address" required>
+                <input type="password" id="reg-pass" placeholder="Create Password" required>
+                <button type="submit" class="auth-btn">Register</button>
+            </form>
+            <p class="toggle-link">Already have an account? <span id="toLogin">Login</span></p>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="menu-screen" class="screen hidden">
+      <header class="navbar">
+          <div class="header-top">
+              <div class="location">
+                  <span class="label">Location</span>
+                  <span class="city">Lipa City, Batangas</span>
+              </div>
+              <div class="cart-trigger" id="viewCart">
+                  <i class="fas fa-shopping-cart"></i>
+                  <span class="plus-badge" id="cart-count">0</span>
+              </div>
+          </div>
+          
+          <div class="promo-banner">
+              <div class="promo-content">
+                  <h3>Promo</h3>
+                  <p>Buy 1 Get 1 on Iced Americano!</p>
+              </div>
+          </div>
+
+          <div class="search-container">
+              <div class="search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" id="searchInput" placeholder="Search coffee...">
+              </div>
+              <button class="filter-icon"><i class="fas fa-sliders-h"></i></button>
+          </div>
+
+          <div class="category-bar">
+              <button class="cat-btn active" data-category="All">All</button>
+              <button class="cat-btn" data-category="Hot">Hot Coffee</button>
+              <button class="cat-btn" data-category="Cold">Cold Coffee</button>
+              <button class="cat-btn" data-category="Non-Coffee">Non-Coffee</button>
+          </div>
+      </header>
+
+      <main class="container">
+          <section class="product-grid" id="main-grid"></section>
+      </main>
+  </div>
+    <!-- PRODUCT DETAIL SCREEN -->
+    <div id="detail-screen" class="screen hidden">
+        <div class="back-nav" onclick="navigate('menu-screen')"><i class="fas fa-arrow-left"></i></div>
+        <div class="detail-container">
+            <img id="detail-img" src="" alt="">
+            <h2 id="detail-name"></h2>
+            <p id="detail-desc"></p>
+            
+            <div class="size-selection">
+                <h4>Choose Your Size</h4>
+                <div class="size-options">
+                    <div class="size-icon active" data-mult="1.0">S</div>
+                    <div class="size-icon" data-mult="1.2">M</div>
+                    <div class="size-icon" data-mult="1.5">L</div>
+                </div>
+            </div>
+
+            <div class="detail-footer">
+                <span class="detail-price" id="detail-price"></span>
+                <button class="auth-btn" id="addToCartBtn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART/ORDER SUMMARY SCREEN -->
+    <div id="cart-screen" class="screen hidden">
+        <div class="back-nav" onclick="navigate('menu-screen')"><i class="fas fa-arrow-left"></i></div>
+        <div class="container">
+            <h2>My Cart</h2>
+            <div id="cart-items"></div>
+            
+            <div class="order-summary">
+                <div class="summary-line"><span>Sub Total</span><span id="sub-total">₱0</span></div>
+                <div class="summary-line"><span>Discount</span><span>0</span></div>
+                <hr>
+                <div class="summary-line total"><span>Total</span><span id="final-total">₱0</span></div>
+                <p class="mop">Mode of Payment: Cash on Delivery</p>
+                <button class="auth-btn" id="completeOrderBtn">COMPLETE ORDER</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-screen" class="screen success-page hidden">
+        <div class="success-content">
+            <div class="check-icon">✔️</div>
+            <h2>Thank you for your purchase</h2>
+            <button class="auth-btn" onclick="navigate('menu-screen')">Back To Home</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
